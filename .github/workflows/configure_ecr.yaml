@@ -1,6 +1,10 @@
 name: configure_ecr
 run-name: "Configure ECR"
 
+defaults:
+  run:
+    working-directory: "./shared/aws/ecr/"
+
 jobs:
   check-bats-version:
     runs-on: ubuntu-latest
@@ -10,8 +14,10 @@ jobs:
         name: "Install Terraform "
         with:
           terraform_version: "1.14.6"
-      - run: terraform init
-        name: Terraform Init
+      - name: Terraform Init
+        run: terraform init
+        
+
 
 on:
   pull_request:
