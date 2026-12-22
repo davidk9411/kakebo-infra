@@ -10,6 +10,8 @@ jobs:
         name: "Install Terraform "
         with:
           terraform_version: "1.14.6"
+      - run: terraform init
+        name: Terraform Init
 
 on:
   pull_request:
